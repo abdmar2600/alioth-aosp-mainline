@@ -25,6 +25,17 @@ config FW_LOADER
 	  You also want to be sure to enable this built-in if you are going to
 	  enable built-in firmware (CONFIG_EXTRA_FIRMWARE).
 
+config FW_LOADER_FALLBACK_DIR
+	string "Additional firmware search directory"
+	depends on FW_LOADER
+	default ""
+	help
+	  Search this directory after the standard /lib/firmware locations.
+	  Use an absolute path to a trusted, read-only mount, for example a
+	  separate firmware partition. Leave empty for the default search.
+	  This does not mount the partition or retry requests made before
+	  the filesystem is available.
+
 config FW_LOADER_DEBUG
 	bool "Log filenames and checksums for loaded firmware"
 	depends on DYNAMIC_DEBUG

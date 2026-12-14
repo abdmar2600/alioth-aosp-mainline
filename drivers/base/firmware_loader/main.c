@@ -474,7 +474,8 @@ static const char * const fw_path[] = {
 	"/lib/firmware/updates/" UTS_RELEASE,
 	"/lib/firmware/updates",
 	"/lib/firmware/" UTS_RELEASE,
-	"/lib/firmware"
+	"/lib/firmware",
+	CONFIG_FW_LOADER_FALLBACK_DIR,
 };
 
 /*
@@ -515,7 +516,7 @@ fw_get_filesystem_firmware(struct device *device, struct fw_priv *fw_priv,
 		size_t file_size = 0;
 		size_t *file_size_ptr = NULL;
 
-		/* skip the unset customized path */
+		/* skip unset search paths */
 		if (!fw_path[i][0])
 			continue;
 

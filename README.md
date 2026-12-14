@@ -43,10 +43,21 @@ Mainline Linux `msm_drm` normally attempts to bind both the Qualcomm DPU display
 Stock upstream sets the SM8250 DPU `max_bw_high` to 16.6 Gbps. At 1080x2400 @ 120Hz during Android client composition, bandwidth calculations exceed 17.6 Gbps, causing the kernel to reject atomic commits with `-E2BIG` (`crtc failed performance check -7`). Raising `max_bw_high` to 28.5 Gbps allows full 120Hz frame composition without dropped frames.
 
 ### 3. Dual Firmware Search Paths
-Mainline remoteproc drivers and the Adreno 650 Zap shader (`a650_zap.mbn`) live under `/vendor/firmware/qcom/sm8250/xiaomi/alioth/`, while stock modem firmware lives in `/vendor/firmware_mnt/image/`. The kernel command line binds both:
+Pass one directory via the kernel command line, as in the v40 and v41 builders:
+
 ```text
-firmware_class.path=/vendor/firmware_mnt/image,/vendor/firmware
+firmware_class.path=/vendor/firmware
 ```
+
+The loader treats a comma as part of a filename. With `alioth_aosp_defconfig`,
+built-in firmware takes priority, followed by the command-line directory,
+the standard Linux directories and finally `/vendor/firmware_mnt/image`.
+The last directory requires the modem partition to be mounted read-only
+in the init mount namespace before the request. This does not start a DSP
+or provide an Android HAL.
+
+Run `python3 tools/alioth-aosp/test_firmware_paths.py` on a Linux host with GCC
+to exercise search order without booting a device.
 
 ---
 

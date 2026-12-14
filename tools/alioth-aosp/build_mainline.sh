@@ -30,7 +30,7 @@ echo "=== [3/4] Kernel and DTB Built Successfully ==="
 echo "Image.gz: $(ls -lh "${IMAGE}" | awk '{print $5, $9}')"
 echo "DTB:      $(ls -lh "${DTB}" | awk '{print $5, $9}')"
 
-CMDLINE="console=tty0 console=ttyMSM0,115200n8 earlycon androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.usb loop.max_part=7"
+CMDLINE="console=tty0 console=ttyMSM0,115200n8 earlycon androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.usb loop.max_part=7 firmware_class.path=/vendor/firmware"
 
 echo "=== [4/4] Mainline boot parameters ==="
 echo "Boot command line: ${CMDLINE}"
