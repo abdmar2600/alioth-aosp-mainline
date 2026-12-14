@@ -13,7 +13,7 @@ export CROSS_COMPILE="${CROSS_COMPILE:-aarch64-linux-gnu-}"
 
 echo "=== [1/4] Preparing Kconfig for Alioth AOSP Mainline ==="
 cd "${KERNEL_DIR}"
-make defconfig alioth-android-base.config alioth-android.config alioth-prune.config
+make alioth_aosp_defconfig
 
 echo "=== [2/4] Compiling Kernel Image.gz & Alioth DTB ==="
 make -j"$(nproc)" Image.gz qcom/sm8250-xiaomi-alioth.dtb
